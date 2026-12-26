@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en" data-theme="vapor">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VAPOR_OS 99</title>
+    <meta name="description" content="An experimental 100% static Vaporwave playground built with Eleventy.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+    <script>
+      (function () {
+        document.documentElement.setAttribute("data-theme", "vapor");
+        if (localStorage.getItem("fx") === "off") {
+          document.documentElement.setAttribute("data-fx", "off");
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="/eleventy-homepage/assets/css/style.css">
+  </head>
+  <body>
+    <!-- SVG Liquid Acid Melt Filter -->
+    <svg class="svg-defs" aria-hidden="true">
+      <defs>
+        <filter id="acid-melt">
+          <feTurbulence id="acid-turb" type="fractalNoise" baseFrequency="0.012 0.025" numOctaves="2" seed="3" result="noise"></feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+        </filter>
+      </defs>
+    </svg>
+
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+    <div class="crt-vignette" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <!-- VHS Camcorder HUD -->
+    <div class="vhs-hud" id="vhs-hud" aria-hidden="true">
+      <div class="vhs-top-left">PLAY ▶ <span class="vhs-blink">● REC</span></div>
+      <div class="vhs-top-right">SP // CH-03</div>
+      <div class="vhs-bottom-left" id="vhs-clock">DEC 26 1999 01:53:43</div>
+      <div class="vhs-bottom-right">HI-FI STEREO ♫</div>
+    </div>
+
+    <!-- Fake Vaporwave BSOD Overlay -->
+    <div class="bsod-overlay" id="bsod-overlay" role="dialog" aria-modal="true" aria-label="Vaporwave Blue Screen">
+      <div class="bsod-inner">
+        <p class="bsod-badge">VAPOR_OS 99 // FATAL VIBES EXCEPTION</p>
+        <p>A fatal wave of <strong>0xAESTHETIC_OVERFLOW</strong> has occurred at <code>0028:C0011999</code> in VXD <code>ELEVENTY(01) + 0000420F</code>.</p>
+        <p>The current static site is too powerful for 1999 hardware. Your HTML is still 100% static and completely unharmed.</p>
+        <ul>
+          <li>* Press ANY KEY or click anywhere to return to reality.</li>
+          <li>* Your high score in Neon Snake has been preserved in the astral plane.</li>
+        </ul>
+        <p class="bsod-prompt">Press any key to continue <span class="vhs-blink">_</span></p>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="site-brand" href="/eleventy-homepage/">
+          <span class="brand-orb" aria-hidden="true"></span>
+          <span class="brand-text">VAPOR_OS 99</span>
+          <span class="brand-ver">v99.9</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          
+            <a href="/eleventy-homepage/" aria-current="page">Home</a>
+          
+            <a href="/eleventy-homepage/projects/">Demos</a>
+          
+            <a href="/eleventy-homepage/writing/">Notes</a>
+          
+            <a href="/eleventy-homepage/about/">About</a>
+          
+          <div class="header-controls">
+            <button type="button" class="chaos-btn" id="radio-toggle" title="Play procedural 100% Web Audio Vaporwave soundtrack">
+              ♫ Radio
+            </button>
+            <button type="button" class="chaos-btn" id="vhs-toggle" title="Toggle VHS tracking & RGB glitch">
+              📺 VHS
+            </button>
+            <button type="button" class="chaos-btn" id="hyper-toggle" title="Engage 5x Outrun Hyperdrive">
+              🚀 Warp
+            </button>
+            <button type="button" class="chaos-btn chaos-btn-dim" id="fx-toggle" title="Toggle 3D background canvas">
+              <span id="fx-label">3D:ON</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main-content" id="main-content">
+      
+<!-- CHAOS CONTROL DECK -->
+<section class="chaos-deck" aria-label="Reality distortion controls">
+  <div class="chaos-deck-title">
+    <span class="pulse-dot" aria-hidden="true"></span>
+    <span>REALITY ENGINE // VAPOR_OS 99</span>
+    <span class="chaos-jp">現実歪曲エンジン</span>
+  </div>
+  <div class="chaos-deck-actions">
+    <button type="button" class="deck-btn deck-btn-pink" id="deck-radio">♫ Vapor Radio</button>
+    <button type="button" class="deck-btn deck-btn-cyan" id="deck-melt">🌀 Acid Melt</button>
+    <button type="button" class="deck-btn deck-btn-gold" id="deck-gravity">💥 Break Physics</button>
+    <button type="button" class="deck-btn deck-btn-purple" id="deck-dvd">📀 Spawn DVD</button>
+    <button type="button" class="deck-btn deck-btn-red" id="deck-hyper">🚀 Hyperdrive</button>
+    <button type="button" class="deck-btn deck-btn-green" id="deck-glitch">⚡ Glitch Burst</button>
+  </div>
+</section>
+
+<section class="hero-stage">
+  <div class="hero-copy physics-item">
+    <div class="hero-eyebrow-row">
+      <p class="hero-badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>100% STATIC · ZERO CLIENT FRAMEWORKS · 1000% UNHINGED</span>
+      </p>
+      <span class="katakana-tag">ヴェイパー // 1999</span>
+    </div>
+
+    <h1 class="chrome-title" data-text="VAPOR_OS 99">
+      VAPOR_OS 99
+    </h1>
+
+    <p class="hero-sub-arcade">
+      &lt; 3D OUTRUN ENGINE · PROCEDURAL WEB AUDIO · DOM PHYSICS SANDBOX /&gt;
+    </p>
+
+    <p class="hero-lead">
+      Retro-futuristic static sandbox and interactive web playground. Powered by a real-time 3D Outrun horizon, procedural
+      Web Audio vaporwave radio, destructible DOM physics, and zero server-side code.
+    </p>
+
+    <div class="hero-actions">
+      <a class="button button-primary" href="/eleventy-homepage/projects/">Explore Demos &rarr;</a>
+      <a class="button" href="/eleventy-homepage/writing/">System Logs</a>
+      <button type="button" class="button button-ghost" id="confetti-btn">✨ Confetti Cannon</button>
+    </div>
+
+    <!-- Retro 90s Geocities-style Vapor Badges -->
+    <div class="retro-badges" aria-label="Ironic retro web badges">
+      <span class="retro-stamp stamp-1">★ ELEVENTY v3 ★</span>
+      <span class="retro-stamp stamp-2">NO REACT ZONE</span>
+      <span class="retro-stamp stamp-3">HI-FI WEB AUDIO</span>
+      <span class="retro-stamp stamp-4">EST. 1999 / 2026</span>
+    </div>
+  </div>
+
+  <!-- Draggable Win95 / Vapor OS Terminal -->
+  <div class="win95-window physics-item" id="hero-terminal" aria-label="Draggable Vapor OS terminal">
+    <div class="win95-titlebar" id="terminal-drag-handle" title="Drag me around the screen!">
+      <span class="win95-title">
+        <span class="win95-icon">💾</span>
+        <span>C:\VAPOR_OS\TERMINAL.EXE</span>
+      </span>
+      <div class="win95-controls">
+        <button type="button" class="win95-btn" id="term-spawn-btn" title="Spawn glitch clone">+</button>
+        <button type="button" class="win95-btn" id="term-reset-pos" title="Reset position">□</button>
+        <button type="button" class="win95-btn" id="term-bsod-btn" title="Trigger Vapor BSOD">×</button>
+      </div>
+    </div>
+    <div class="terminal-body" id="terminal-output">
+      <div class="term-line term-cyan">VAPOR_OS [Version 99.4.20]</div>
+      <div class="term-line term-pink">(c) 1999 VAPOR_OS Cybernetics. All vibes reserved.</div>
+      <div class="term-line">✓ 3D Outrun GPU-less projection engine: ONLINE</div>
+      <div class="term-line">✓ Procedural Vaporwave Synth Radio: STANDBY</div>
+      <div class="term-line term-muted">
+        Click or type:
+        <span class="term-cmd">radio</span>,
+        <span class="term-cmd">melt</span>,
+        <span class="term-cmd">break</span>,
+        <span class="term-cmd">hyperdrive</span>,
+        <span class="term-cmd">dvd</span>,
+        <span class="term-cmd">vhs</span>,
+        <span class="term-cmd">bsod</span>,
+        <span class="term-cmd">help</span>
+      </div>
+    </div>
+    <form class="terminal-input-row" id="terminal-form" autocomplete="off">
+      <label for="terminal-input" class="term-prompt">C:\&gt;</label>
+      <input id="terminal-input" type="text" placeholder="enter command (or drag titlebar)..." spellcheck="false" aria-label="Terminal command input">
+    </form>
+  </div>
+</section>
+
+<!-- DOUBLE CROSSED NEON MARQUEE -->
+<div class="marquee-stack" aria-hidden="true">
+  <div class="marquee-wrap marquee-a">
+    <div class="marquee-track">
+      <span>🌴 100% STATIC HTML</span>
+      <span>✦</span>
+      <span>ヴ ェ イ パ ー ・ サ イ バ ー 空 間</span>
+      <span>✦</span>
+      <span>ZERO RUNTIME BLOAT</span>
+      <span>✦</span>
+      <span>DRAG THE TERMINAL WINDOW</span>
+      <span>✦</span>
+      <span>HIT "BREAK PHYSICS" TO DESTROY THE DOM</span>
+      <span>✦</span>
+      <span>🌴 100% STATIC HTML</span>
+      <span>✦</span>
+      <span>ヴ ェ イ パ ー ・ サ イ バ ー 空 間</span>
+      <span>✦</span>
+      <span>ZERO RUNTIME BLOAT</span>
+      <span>✦</span>
+      <span>DRAG THE TERMINAL WINDOW</span>
+      <span>✦</span>
+      <span>HIT "BREAK PHYSICS" TO DESTROY THE DOM</span>
+      <span>✦</span>
+    </div>
+  </div>
+  <div class="marquee-wrap marquee-b">
+    <div class="marquee-track marquee-reverse">
+      <span>📼 TURN ON VAPOR RADIO FOR LIVE PROCEDURAL SYNTHWAVE</span>
+      <span>⚡</span>
+      <span>KONAMI CODE: ↑↑↓↓←→←→BA</span>
+      <span>⚡</span>
+      <span>CLICK ANYWHERE FOR PLASMA SPARKS</span>
+      <span>⚡</span>
+      <span>DEPLOY ANYWHERE IN 60 SECONDS</span>
+      <span>⚡</span>
+      <span>📼 TURN ON VAPOR RADIO FOR LIVE PROCEDURAL SYNTHWAVE</span>
+      <span>⚡</span>
+      <span>KONAMI CODE: ↑↑↓↓←→←→BA</span>
+      <span>⚡</span>
+      <span>CLICK ANYWHERE FOR PLASMA SPARKS</span>
+      <span>⚡</span>
+      <span>DEPLOY ANYWHERE IN 60 SECONDS</span>
+      <span>⚡</span>
+    </div>
+  </div>
+</div>
+
+<!-- LIVE VAPOR RADIO VISUALIZER BAR (reveals when radio plays or anytime) -->
+<section class="radio-deck physics-item" id="radio-deck">
+  <div class="radio-deck-left">
+    <div class="cassette-reels" id="cassette-reels" aria-hidden="true">
+      <span class="reel">◎</span>
+      <span class="reel-tape"></span>
+      <span class="reel">◎</span>
+    </div>
+    <div>
+      <p class="section-kicker">// FM 199.9 VAPORWAVE RADIO</p>
+      <h2 class="radio-title" id="radio-track-name">OFF AIR — CLICK PLAY FOR ENDLESS PROCEDURAL SYNTHWAVE</h2>
+    </div>
+  </div>
+  <canvas id="radio-scope" width="320" height="56" aria-label="Live audio oscilloscope"></canvas>
+  <button type="button" class="button button-primary" id="radio-play-main">▶ Play Radio</button>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <div>
+      <p class="section-kicker">// FEATURED MODULES · デモ</p>
+      <h2>Demos &amp; Experiments</h2>
+    </div>
+    <a class="section-link" href="/eleventy-homepage/projects/">All demos &rarr;</a>
+  </div>
+  <div class="project-grid">
+    
+      <article class="card tilt-card physics-item">
+        <div class="card-glow" aria-hidden="true"></div>
+        <div class="card-header">
+          <h3>
+            <a href="#toybox">VAPOR_OS 99</a>
+          </h3>
+          <span class="status-pill status-active">
+            <span class="status-dot" aria-hidden="true"></span>
+            Active
+          </span>
+        </div>
+        <p>This experimental static playground — built with Eleventy v3, vanilla CSS, 3D canvas, and Web Audio.</p>
+        <ul class="tag-list">
+          
+            <li>#Eleventy</li>
+          
+            <li>#Canvas</li>
+          
+            <li>#WebAudio</li>
+          
+        </ul>
+      </article>
+    
+      <article class="card tilt-card physics-item">
+        <div class="card-glow" aria-hidden="true"></div>
+        <div class="card-header">
+          <h3>
+            <a href="#">Neon Telemetry</a>
+          </h3>
+          <span class="status-pill status-ongoing">
+            <span class="status-dot" aria-hidden="true"></span>
+            Ongoing
+          </span>
+        </div>
+        <p>Lightweight dashboards and automation scripts for monitoring sensors, clocks, and retro hardware.</p>
+        <ul class="tag-list">
+          
+            <li>#Linux</li>
+          
+            <li>#Automation</li>
+          
+            <li>#Monitoring</li>
+          
+        </ul>
+      </article>
+    
+      <article class="card tilt-card physics-item">
+        <div class="card-glow" aria-hidden="true"></div>
+        <div class="card-header">
+          <h3>
+            <a href="#">CLI Utilities</a>
+          </h3>
+          <span class="status-pill status-experiment">
+            <span class="status-dot" aria-hidden="true"></span>
+            Experiment
+          </span>
+        </div>
+        <p>Small, focused command-line tools for everyday developer workflows and quick experimentation.</p>
+        <ul class="tag-list">
+          
+            <li>#CLI</li>
+          
+            <li>#Tooling</li>
+          
+        </ul>
+      </article>
+    
+  </div>
+</section>
+
+<section class="section toybox-section" id="toybox">
+  <div class="section-header">
+    <div>
+      <p class="section-kicker">// INTERACTIVE STATIC ARCADE · アーケード</p>
+      <h2>Zero-Backend Playground</h2>
+    </div>
+    <span class="section-note">Pure browser APIs · No servers harmed</span>
+  </div>
+
+  <div class="toybox-grid">
+    <!-- Neon Snake Mini-Game -->
+    <div class="toy-panel snake-panel physics-item">
+      <div class="toy-header">
+        <div>
+          <h3>🕹️ Outrun Snake</h3>
+          <p class="toy-sub">Arrow keys / WASD or tap pad</p>
+        </div>
+        <div class="snake-scores">
+          <span>SCORE <strong id="snake-score">0</strong></span>
+          <span>BEST <strong id="snake-best">0</strong></span>
+        </div>
+      </div>
+      <div class="snake-stage">
+        <canvas id="snake-canvas" width="280" height="280" aria-label="Outrun Snake game"></canvas>
+        <div class="snake-overlay" id="snake-overlay">
+          <p id="snake-status">INSERT COIN // READY</p>
+          <button type="button" class="button button-primary" id="snake-start">Start Game</button>
+        </div>
+      </div>
+      <div class="dpad" aria-label="Touch controls for Snake">
+        <button type="button" class="dpad-btn" data-dir="up" aria-label="Up">▲</button>
+        <div class="dpad-mid">
+          <button type="button" class="dpad-btn" data-dir="left" aria-label="Left">◀</button>
+          <button type="button" class="dpad-btn" data-dir="down" aria-label="Down">▼</button>
+          <button type="button" class="dpad-btn" data-dir="right" aria-label="Right">▶</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Web Audio Pocket Synth -->
+    <div class="toy-panel synth-panel physics-item">
+      <div class="toy-header">
+        <div>
+          <h3>🎹 Vapor Synth Pad</h3>
+          <p class="toy-sub">Click pads or press keys 1–8 · Web Audio API</p>
+        </div>
+        <button type="button" class="button button-small" id="synth-jam">▶ Auto-Arp</button>
+      </div>
+      <div class="synth-viz" id="synth-viz" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="synth-pads" id="synth-pads">
+        <button type="button" class="synth-pad" data-note="261.63" data-key="1" data-wave="sawtooth"><em>1</em><strong>C4</strong><span>Bass</span></button>
+        <button type="button" class="synth-pad" data-note="311.13" data-key="2" data-wave="sawtooth"><em>2</em><strong>Eb4</strong><span>Minor</span></button>
+        <button type="button" class="synth-pad" data-note="349.23" data-key="3" data-wave="triangle"><em>3</em><strong>F4</strong><span>Warm</span></button>
+        <button type="button" class="synth-pad" data-note="392.00" data-key="4" data-wave="triangle"><em>4</em><strong>G4</strong><span>Fifth</span></button>
+        <button type="button" class="synth-pad" data-note="466.16" data-key="5" data-wave="square"><em>5</em><strong>Bb4</strong><span>Lead</span></button>
+        <button type="button" class="synth-pad" data-note="523.25" data-key="6" data-wave="square"><em>6</em><strong>C5</strong><span>Oct</span></button>
+        <button type="button" class="synth-pad" data-note="kick" data-key="7"><em>7</em><strong>KICK</strong><span>808</span></button>
+        <button type="button" class="synth-pad" data-note="snare" data-key="8"><em>8</em><strong>SNAP</strong><span>Clap</span></button>
+      </div>
+      <div class="synth-footer">
+        <span class="synth-hint">Tip: Layer keys 1–8 on top of Vapor Radio for full synthwave bliss.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <div>
+      <p class="section-kicker">// SYSTEM LOGS · 記録</p>
+      <h2>Recent Notes</h2>
+    </div>
+    <a class="section-link" href="/eleventy-homepage/writing/">All notes &rarr;</a>
+  </div>
+  <ul class="post-list">
+    
+      <li class="post-list-item physics-item">
+        <a class="post-card-link" href="/eleventy-homepage/posts/hello-eleventy/">
+          <div class="post-list-row">
+            <span class="post-list-title">Hello, Eleventy!</span>
+            <time class="post-list-date" datetime="2026-12-26">
+              December 26, 2026
+            </time>
+          </div>
+          
+            <p class="post-list-desc">First log entry on this Eleventy-powered static sandbox.</p>
+          
+        </a>
+      </li>
+    
+      <li class="post-list-item physics-item">
+        <a class="post-card-link" href="/eleventy-homepage/posts/why-static-sites/">
+          <div class="post-list-row">
+            <span class="post-list-title">Why Static Sites Still Win</span>
+            <time class="post-list-date" datetime="2026-12-20">
+              December 20, 2026
+            </time>
+          </div>
+          
+            <p class="post-list-desc">Notes on longevity, speed, and keeping static websites simple.</p>
+          
+        </a>
+      </li>
+    
+  </ul>
+</section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-left">
+          <div class="visitor-counter" title="Totally real 1999 hit counter">
+            <span class="vc-label">VISITORS</span>
+            <span class="vc-digits" id="visitor-digits">0042069</span>
+          </div>
+          <p class="footer-copy">
+            &copy; 2026 VAPOR_OS 99 · <em>Best viewed in VaporScape Navigator 99 @ 800×600</em>
+          </p>
+        </div>
+        <div class="footer-links">
+          <button type="button" class="footer-party-btn" id="dvd-btn">📀 +DVD Logo</button>
+          <button type="button" class="footer-party-btn" id="bsod-btn">💀 BSOD</button>
+          <span>100% Static via <a href="https://www.11ty.dev/" target="_blank" rel="noopener noreferrer">Eleventy</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+    <script src="/eleventy-homepage/assets/js/theme.js" defer=""></script>
+    <script src="/eleventy-homepage/assets/js/fun.js" defer=""></script>
+  </body>
+</html>
