@@ -34,18 +34,17 @@ layout: layouts/base.njk
     </h1>
 
     <p class="hero-sub-arcade">
-      &lt; BUILDER · TINKERER · SOFTWARE ENGINEER · DIGITAL ARCHAEOLOGIST /&gt;
+      &lt; 3D OUTRUN ENGINE · PROCEDURAL WEB AUDIO · DOM PHYSICS SANDBOX /&gt;
     </p>
 
     <p class="hero-lead">
-      {{ site.tagline }} Welcome to my corner of the cyber-highway — powered by
-      a real-time 3D Outrun horizon, procedural Web Audio vaporwave radio,
-      destructible DOM physics, and zero server-side code.
+      {{ site.tagline }} Powered by a real-time 3D Outrun horizon, procedural
+      Web Audio vaporwave radio, destructible DOM physics, and zero server-side code.
     </p>
 
     <div class="hero-actions">
-      <a class="button button-primary" href="/projects/">Explore Projects &rarr;</a>
-      <a class="button" href="/writing/">Read Writing</a>
+      <a class="button button-primary" href="/projects/">Explore Demos &rarr;</a>
+      <a class="button" href="/writing/">System Logs</a>
       <button type="button" class="button button-ghost" id="confetti-btn">✨ Confetti Cannon</button>
     </div>
 
@@ -169,10 +168,10 @@ layout: layouts/base.njk
 <section class="section">
   <div class="section-header">
     <div>
-      <p class="section-kicker">// FEATURED BUILDS · プロジェクト</p>
-      <h2>Projects &amp; Experiments</h2>
+      <p class="section-kicker">// FEATURED MODULES · デモ</p>
+      <h2>Demos &amp; Experiments</h2>
     </div>
-    <a class="section-link" href="/projects/">All projects &rarr;</a>
+    <a class="section-link" href="/projects/">All demos &rarr;</a>
   </div>
   <div class="project-grid">
     {% for project in projects | limit(3) %}
@@ -271,10 +270,10 @@ layout: layouts/base.njk
 <section class="section">
   <div class="section-header">
     <div>
-      <p class="section-kicker">// FIELD NOTES · 記録</p>
-      <h2>Recent Writing</h2>
+      <p class="section-kicker">// SYSTEM LOGS · 記録</p>
+      <h2>Recent Notes</h2>
     </div>
-    <a class="section-link" href="/writing/">All posts &rarr;</a>
+    <a class="section-link" href="/writing/">All notes &rarr;</a>
   </div>
   <ul class="post-list">
     {% for post in collections.posts | limit(5) %}

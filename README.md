@@ -1,6 +1,6 @@
-# Eleventy Homepage
+# VAPOR_OS 99 (Eleventy Sandbox)
 
-A fast, minimal personal homepage and blog built with [Eleventy](https://www.11ty.dev/) (v3).
+An experimental 100% static Vaporwave web playground built with [Eleventy](https://www.11ty.dev/) (v3).
 
 ## Getting Started
 

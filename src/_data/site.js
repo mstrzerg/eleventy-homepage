@@ -7,8 +7,8 @@ export default {
   year: new Date().getUTCFullYear(),
   nav: [
     { label: "Home", url: "/" },
-    { label: "Projects", url: "/projects/" },
-    { label: "Writing", url: "/writing/" },
+    { label: "Demos", url: "/projects/" },
+    { label: "Notes", url: "/writing/" },
     { label: "About", url: "/about/" },
   ],
 };

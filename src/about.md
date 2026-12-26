@@ -19,8 +19,8 @@ description: About this experimental static Vaporwave sandbox.
 
   <h2>What's on this site</h2>
   <ul>
-    <li><strong>Projects:</strong> Placeholder experiments, tooling ideas, and interactive demos.</li>
-    <li><strong>Writing:</strong> Short notes on static site generation and keeping things simple.</li>
+    <li><strong>Demos:</strong> Placeholder experiments, tooling ideas, and interactive demos.</li>
+    <li><strong>Notes:</strong> Short notes on static site generation and keeping things simple.</li>
     <li><strong>Toybox:</strong> Playable browser arcade and synth experiments with zero backend.</li>
   </ul>
 </div>

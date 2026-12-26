@@ -991,7 +991,7 @@
         termPrint("✨ Plasma confetti deployed!", "term-pink");
         break;
       case "whoami":
-        termPrint("guest@vapor_os — cybernaut, tinkerer, static-site maximalist.");
+        termPrint("guest@vapor_os — terminal session active // VAPOR_OS 99.4.20");
         break;
       case "joke": {
         const jokes = [

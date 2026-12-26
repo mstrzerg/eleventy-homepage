@@ -1,7 +1,7 @@
 {
   "name": "eleventy-homepage",
   "version": "0.1.0",
-  "description": "Personal homepage and blog built with Eleventy",
+  "description": "Experimental static Vaporwave sandbox built with Eleventy",
   "type": "module",
   "scripts": {
     "dev": "eleventy --serve",
