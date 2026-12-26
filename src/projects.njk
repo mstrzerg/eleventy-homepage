@@ -5,23 +5,44 @@ description: Things I'm building and tinkering with.
 ---
 
 <header class="page-header">
+  <p class="section-kicker">// WORKSHOP</p>
   <h1>Projects</h1>
   <p class="page-lead">A collection of personal tools, experiments, and ongoing builds.</p>
 </header>
 
-<div class="project-grid">
+<div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects by tag">
+  <button type="button" class="filter-chip is-active" data-filter="all">All</button>
+  {% set seenTags = [] %}
   {% for project in projects %}
-    <article class="card">
+    {% for tag in project.tags %}
+      {% if tag not in seenTags %}
+        {% set seenTags = (seenTags.push(tag), seenTags) %}
+        <button type="button" class="filter-chip" data-filter="{{ tag | lower }}">#{{ tag }}</button>
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
+</div>
+
+<div class="project-grid" id="project-grid">
+  {% for project in projects %}
+    <article
+      class="card tilt-card"
+      data-tags="{% for tag in project.tags %}{{ tag | lower }} {% endfor %}"
+    >
+      <div class="card-glow" aria-hidden="true"></div>
       <div class="card-header">
         <h3>
-          <a href="{{ project.url }}" target="_blank" rel="noopener noreferrer">{{ project.name }}</a>
+          <a href="{{ project.url }}">{{ project.name }}</a>
         </h3>
-        <span class="status-pill">{{ project.status }}</span>
+        <span class="status-pill status-{{ project.status | lower }}">
+          <span class="status-dot" aria-hidden="true"></span>
+          {{ project.status }}
+        </span>
       </div>
       <p>{{ project.description }}</p>
       <ul class="tag-list">
         {% for tag in project.tags %}
-          <li>{{ tag }}</li>
+          <li>#{{ tag }}</li>
         {% endfor %}
       </ul>
     </article>

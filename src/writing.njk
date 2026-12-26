@@ -5,6 +5,7 @@ description: Notes, tutorials, and essays.
 ---
 
 <header class="page-header">
+  <p class="section-kicker">// FIELD NOTES</p>
   <h1>Writing</h1>
   <p class="page-lead">Notes on software engineering, tooling, and side projects.</p>
 </header>
@@ -12,15 +13,17 @@ description: Notes, tutorials, and essays.
 <ul class="post-list">
   {% for post in collections.posts %}
     <li class="post-list-item">
-      <div class="post-list-row">
-        <a class="post-list-title" href="{{ post.url }}">{{ post.data.title }}</a>
-        <time class="post-list-date" datetime="{{ post.date | isoDate }}">
-          {{ post.date | readableDate }}
-        </time>
-      </div>
-      {% if post.data.description %}
-        <p class="post-list-desc">{{ post.data.description }}</p>
-      {% endif %}
+      <a class="post-card-link" href="{{ post.url }}">
+        <div class="post-list-row">
+          <span class="post-list-title">{{ post.data.title }}</span>
+          <time class="post-list-date" datetime="{{ post.date | isoDate }}">
+            {{ post.date | readableDate }}
+          </time>
+        </div>
+        {% if post.data.description %}
+          <p class="post-list-desc">{{ post.data.description }}</p>
+        {% endif %}
+      </a>
     </li>
   {% endfor %}
 </ul>

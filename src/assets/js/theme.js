@@ -1,11 +1,29 @@
 (function () {
-  const toggle = document.getElementById("theme-toggle");
-  if (!toggle) return;
+  const fxToggle = document.getElementById("fx-toggle");
 
-  toggle.addEventListener("click", () => {
-    const current = document.documentElement.getAttribute("data-theme");
-    const next = current === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("theme", next);
-  });
+  function syncFxUI() {
+    if (!fxToggle) return;
+    const isOff = document.documentElement.getAttribute("data-fx") === "off";
+    fxToggle.classList.toggle("is-muted", isOff);
+    fxToggle.setAttribute("aria-pressed", String(!isOff));
+    const lbl = document.getElementById("fx-label");
+    if (lbl) lbl.textContent = isOff ? "3D:OFF" : "3D:ON";
+  }
+
+  syncFxUI();
+
+  if (fxToggle) {
+    fxToggle.addEventListener("click", (e) => {
+      const isOff = document.documentElement.getAttribute("data-fx") === "off";
+      if (isOff) {
+        document.documentElement.removeAttribute("data-fx");
+        localStorage.setItem("fx", "on");
+      } else {
+        document.documentElement.setAttribute("data-fx", "off");
+        localStorage.setItem("fx", "off");
+      }
+      syncFxUI();
+      e.stopPropagation();
+    });
+  }
 })();

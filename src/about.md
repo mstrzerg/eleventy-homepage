@@ -1,29 +1,26 @@
 ---
 layout: layouts/base.njk
 title: About
-description: A bit about me and what I work on.
+description: About this experimental static Vaporwave sandbox.
 ---
 
 <header class="page-header">
+  <p class="section-kicker">// SYSTEM INFO</p>
   <h1>About</h1>
-  <p class="page-lead">A quick introduction and where to find me online.</p>
+  <p class="page-lead">An experimental 100% static Eleventy + Vaporwave playground.</p>
 </header>
 
 <div class="prose">
   <p>
-    Hi! I'm <strong>Andrew Polgreen</strong>. I enjoy building practical software,
-    tinkering with developer tools and homelab setups, and writing down what I
-    learn along the way.
+    Welcome to <strong>VAPOR_OS 99</strong> — a retro-futuristic static sandbox
+    built with <a href="https://www.11ty.dev/" target="_blank" rel="noopener noreferrer">Eleventy</a>,
+    vanilla CSS, a 3D wireframe canvas, and procedural Web Audio synthesis.
   </p>
 
   <h2>What's on this site</h2>
   <ul>
-    <li><strong>Projects:</strong> Side projects, experiments, and open-source work.</li>
-    <li><strong>Writing:</strong> Short notes, build logs, and technical deep dives.</li>
+    <li><strong>Projects:</strong> Placeholder experiments, tooling ideas, and interactive demos.</li>
+    <li><strong>Writing:</strong> Short notes on static site generation and keeping things simple.</li>
+    <li><strong>Toybox:</strong> Playable browser arcade and synth experiments with zero backend.</li>
   </ul>
-
-  <h2>Get in touch</h2>
-  <p>
-    You can find my code on <a href="{{ site.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>.
-  </p>
 </div>

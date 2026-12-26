@@ -1,10 +1,9 @@
 export default {
-  title: "Andrew Polgreen",
-  tagline: "Builder, tinkerer, and software engineer.",
+  title: "VAPOR_OS 99",
+  tagline: "Retro-futuristic static sandbox and interactive web playground.",
   description:
-    "Personal homepage, projects, and notes by Andrew Polgreen.",
-  author: "Andrew Polgreen",
-  github: "https://github.com/mstrzerg",
+    "An experimental 100% static Vaporwave playground built with Eleventy.",
+  author: "VAPOR_OS 99",
   year: new Date().getUTCFullYear(),
   nav: [
     { label: "Home", url: "/" },

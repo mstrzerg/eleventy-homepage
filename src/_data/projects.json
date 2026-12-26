@@ -1,23 +1,23 @@
 [
   {
-    "name": "Eleventy Homepage",
-    "description": "This personal homepage and blog — built with Eleventy v3, vanilla CSS, and zero client-side frameworks.",
+    "name": "VAPOR_OS 99",
+    "description": "This experimental static playground — built with Eleventy v3, vanilla CSS, 3D canvas, and Web Audio.",
     "status": "Active",
-    "tags": ["Eleventy", "Nunjucks", "CSS"],
-    "url": "https://github.com/mstrzerg/eleventy-homepage"
+    "tags": ["Eleventy", "Canvas", "WebAudio"],
+    "url": "#toybox"
   },
   {
-    "name": "Homelab Telemetry",
-    "description": "Lightweight dashboards and automation scripts for monitoring local hardware, sensors, and services.",
+    "name": "Neon Telemetry",
+    "description": "Lightweight dashboards and automation scripts for monitoring sensors, clocks, and retro hardware.",
     "status": "Ongoing",
     "tags": ["Linux", "Automation", "Monitoring"],
-    "url": "https://github.com/mstrzerg"
+    "url": "#"
   },
   {
     "name": "CLI Utilities",
     "description": "Small, focused command-line tools for everyday developer workflows and quick experimentation.",
     "status": "Experiment",
     "tags": ["CLI", "Tooling"],
-    "url": "https://github.com/mstrzerg"
+    "url": "#"
   }
 ]
