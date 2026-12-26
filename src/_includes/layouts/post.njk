@@ -1,0 +1,23 @@
+---
+layout: layouts/base.njk
+---
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-meta">
+      <time datetime="{{ date | isoDate }}">{{ date | readableDate }}</time>
+    </p>
+    <h1>{{ title }}</h1>
+    {% if description %}
+      <p class="post-lead">{{ description }}</p>
+    {% endif %}
+  </header>
+
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+
+  <footer class="post-footer">
+    <a href="/writing/" class="back-link">&larr; Back to all writing</a>
+  </footer>
+</article>

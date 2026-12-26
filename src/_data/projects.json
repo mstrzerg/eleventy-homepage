@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Eleventy Homepage",
+    "description": "This personal homepage and blog — built with Eleventy v3, vanilla CSS, and zero client-side frameworks.",
+    "status": "Active",
+    "tags": ["Eleventy", "Nunjucks", "CSS"],
+    "url": "https://github.com/mstrzerg/eleventy-homepage"
+  },
+  {
+    "name": "Homelab Telemetry",
+    "description": "Lightweight dashboards and automation scripts for monitoring local hardware, sensors, and services.",
+    "status": "Ongoing",
+    "tags": ["Linux", "Automation", "Monitoring"],
+    "url": "https://github.com/mstrzerg"
+  },
+  {
+    "name": "CLI Utilities",
+    "description": "Small, focused command-line tools for everyday developer workflows and quick experimentation.",
+    "status": "Experiment",
+    "tags": ["CLI", "Tooling"],
+    "url": "https://github.com/mstrzerg"
+  }
+]

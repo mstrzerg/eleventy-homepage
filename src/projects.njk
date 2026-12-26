@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+title: Projects
+description: Things I'm building and tinkering with.
+---
+
+<header class="page-header">
+  <h1>Projects</h1>
+  <p class="page-lead">A collection of personal tools, experiments, and ongoing builds.</p>
+</header>
+
+<div class="project-grid">
+  {% for project in projects %}
+    <article class="card">
+      <div class="card-header">
+        <h3>
+          <a href="{{ project.url }}" target="_blank" rel="noopener noreferrer">{{ project.name }}</a>
+        </h3>
+        <span class="status-pill">{{ project.status }}</span>
+      </div>
+      <p>{{ project.description }}</p>
+      <ul class="tag-list">
+        {% for tag in project.tags %}
+          <li>{{ tag }}</li>
+        {% endfor %}
+      </ul>
+    </article>
+  {% endfor %}
+</div>
